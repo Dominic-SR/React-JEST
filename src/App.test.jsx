@@ -1,12 +1,14 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import "@testing-library/jest-dom";
 import App from "./App";
 
-test("renders greeting message", () => {
-  render(<App name="Luna" />);
+describe('App', () => {
 
-  // Check if text appears in the document
-  const element = screen.getByText("Hello, Luna!");
-  expect(element).toBeInTheDocument();
-});
+  it('renders with initial count of 0', () => {
+    render(<App />)
+
+    const display = screen.getByTestId('count-display')
+    expect(display).toHaveTextContent('count is 0')
+  })
+
+})
